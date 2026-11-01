@@ -23,7 +23,7 @@ class FrontendBehaviors
     public static function publicHeadContent(): string
     {
         $settings = My::settings();
-        if ($settings->getBool('active')) {
+        if ($settings->getBool('active', false)) {
             $css = '';
 
             $custom_css = $settings->getStr('custom_css', false);
@@ -57,7 +57,7 @@ class FrontendBehaviors
     public static function publicFooterContent(): string
     {
         $settings = My::settings();
-        if ($settings->getBool('active')) {
+        if ($settings->getBool('active', false)) {
             echo
             Html::jsJson('hljs_config', [
                 'path'      => urldecode(App::blog()->getPF(My::id() . '/js/')),

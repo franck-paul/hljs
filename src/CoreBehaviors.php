@@ -22,18 +22,18 @@ class CoreBehaviors
     public static function coreInitWikiPost(WikiToHtml $wikiToHtml): string
     {
         $settings = My::settings();
-        if ($settings->getBool('active')) {
+        if ($settings->getBool('active', false)) {
             $wikiToHtml->registerFunction('macro:hljs', static::transform(...));
-            if ($settings->getBool('code')) {
+            if ($settings->getBool('code', false)) {
                 $wikiToHtml->registerFunction('macro:code', static::transform(...));
             }
 
-            if ($settings->getBool('yash')) {
+            if ($settings->getBool('yash', false)) {
                 // Add Yash compatibility macro
                 $wikiToHtml->registerFunction('macro:yash', static::transformYash(...));
             }
 
-            if ($settings->getBool('syntaxehl')) {
+            if ($settings->getBool('syntaxehl', false)) {
                 // Add syntaxehl compatibility macros
                 foreach (array_keys(self::$syntaxehl_brushes) as $brush) {
                     $wikiToHtml->registerFunction('macro:[' . $brush . ']', static::transformSyntaxehl(...));

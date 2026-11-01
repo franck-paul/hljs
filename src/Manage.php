@@ -232,13 +232,13 @@ class Manage
 
                     // get background color to determine if it is a dark or light theme
                     $buffer = file_get_contents($themes_root . DIRECTORY_SEPARATOR . $entry);
-                    if ($buffer) {
+                    if ($buffer !== false) {
                         // Find .hljs {…} declaration
                         $css_hljs = [];
-                        if (preg_match('/(?:\s)*\.hljs {((?:[^}])*)}/m', $buffer, $css_hljs)) {
+                        if ((bool) preg_match('/(?:\s)*\.hljs {((?:[^}])*)}/m', $buffer, $css_hljs)) {
                             // Find background color in .hljs {…} declaration
                             $css_background = [];
-                            if (preg_match('/(?:\s)*background(?:-color)*:\s#([0-9a-f]{3,6})/m', $css_hljs[1], $css_background)) {
+                            if ((bool) preg_match('/(?:\s)*background(?:-color)*:\s#([0-9a-f]{3,6})/m', $css_hljs[1], $css_background)) {
                                 $color = $css_background[1];
                                 // Check if background color is dark or light
                                 if ($isBrightColor($color)) {
