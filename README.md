@@ -1,21 +1,25 @@
-# hljs plugin for Dotclear 2
+# Plugin hljs pour Dotclear 2
 
 [![Release](https://img.shields.io/github/v/release/franck-paul/hljs)](https://github.com/franck-paul/hljs/releases)
 [![Date](https://img.shields.io/github/release-date/franck-paul/hljs)](https://github.com/franck-paul/hljs/releases)
 [![Issues](https://img.shields.io/github/issues/franck-paul/hljs)](https://github.com/franck-paul/hljs/issues)
 [![License](https://img.shields.io/github/license/franck-paul/hljs)](https://github.com/franck-paul/hljs/blob/main/LICENSE)
 
-Packaging [highlight.js script](https://highlightjs.org/) from Ivan Sagalaev and contributors
+## Présentation
 
-## Usage
+Intègre la bibliothèque highlight.js pour mettre en couleur la syntaxe des extraits de code publiés sur le blog.
 
-The plugin should be activated for the blog before using it.
+Intègre le script [highlight.js](https://highlightjs.org/) d’Ivan Sagalaev et de ses contributeurs.
 
-### Using HLJS in content
+## Utilisation
 
-In order to specify codes to be rendered by HLJS you have to use the following syntax:
+Le plugin doit être activé pour le blog avant toute utilisation.
 
-In **Wiki** mode:
+### Utiliser HLJS dans le contenu
+
+Pour indiquer quels extraits de code doivent être traités par HLJS, utilisez la syntaxe suivante :
+
+En mode **Wiki** :
 
 ```hl_lines="1"
 ///hljs [language_code]
@@ -23,7 +27,7 @@ In **Wiki** mode:
 ///
 ```
 
-Or this, if generic code compatibility mode is enabled (true by default)
+Ou cette syntaxe si le mode de compatibilité générique du code est activé (il l’est par défaut).
 
 ```hl_lines="1"
 ///code [language_code]
@@ -31,7 +35,7 @@ Or this, if generic code compatibility mode is enabled (true by default)
 ///
 ```
 
-In **HTML** (source) or **Markdown** modes:
+En mode **HTML** (source) ou **Markdown** :
 
 ```html hl_lines="1"
 <pre><code [class="language-{language_code}"]>
@@ -39,7 +43,7 @@ In **HTML** (source) or **Markdown** modes:
 </code></pre>
 ```
 
-In **Markdown** mode:
+En mode **Markdown** :
 
 ````markdown hl_lines="1"
 ```language-{language_code}
@@ -47,12 +51,12 @@ In **Markdown** mode:
 ```
 ````
 
-Replacing `language_code` by one of the available syntaxes (see below)
+Remplacez `language_code` par l’un des langages disponibles (voir ci-dessous).
 
 !!! tip
-Note that the plugin may **automatically** detect the language used in your code. In this case **do not specify** any language-code.
+Remarque : le plugin peut détecter **automatiquement** le langage utilisé. Dans ce cas, **n’indiquez pas** de code de langage.
 
-Exemple with this Javascript code:
+Exemple avec ce code JavaScript :
 
 ```js hl_lines="1"
 ///hljs js
@@ -67,19 +71,19 @@ function findSequence(goal) {
 ///
 ```
 
-### Available syntaxes
+### Langages disponibles
 
-Min, Std and Com columns design respectively the Minimum, Standard and Commun Language Sets
+Les colonnes Min, Std et Com correspondent respectivement aux ensembles de langages minimal, standard et commun.
 
-| Min | Std | Com | Language code                                                | Syntaxe                              |
+| Min. | Std. | Com. | Code du langage                                                | Syntaxe                              |
 | --- | --- | --- | ------------------------------------------------------------ | ------------------------------------ |
-| -   | -   | -   | plain                                                        | Plain text                           |
+| -   | -   | -   | plain                                                        | Texte brut                           |
 | -   | -   | -   | 1c                                                           | 1C:Enterprise (v7, v8)               |
 | -   | -   | -   | abnf                                                         | Augmented Backus-Naur Form           |
-| -   | x   | x   | accesslog                                                    | Apache/Nginx Access Logs             |
+| -   | x   | x   | accesslog                                                    | Journaux d’accès Apache/Nginx        |
 | -   | x   | x   | actionscript, as                                             | ActionScript                         |
 | -   | -   | x   | ada                                                          | Ada                                  |
-| x   | x   | x   | apache, apacheconf                                           | Apache configuration                 |
+| x   | x   | x   | apache, apacheconf                                           | Configuration Apache                 |
 | -   | x   | x   | applescript, osascript                                       | AppleScript                          |
 | -   | -   | -   | arduino                                                      | Arduino                              |
 | -   | -   | x   | armasm, arm                                                  | ARM Assembler                        |
@@ -96,7 +100,7 @@ Min, Std and Com columns design respectively the Minimum, Standard and Commun La
 | -   | -   | -   | brainfuck, bf                                                | Brainfuck                            |
 | -   | -   | -   | cal                                                          | C/AL                                 |
 | -   | -   | -   | capnproto, capnp                                             | Cap’n Proto                          |
-| x   | x   | x   | cbtpl, dctpl                                                 | Clearbricks/Dotclear template        |
+| x   | x   | x   | cbtpl, dctpl                                                 | Template Clearbricks/Dotclear        |
 | -   | -   | -   | ceylon                                                       | Ceylon                               |
 | -   | -   | -   | clean, clean, icl, dcl                                       | Clean                                |
 | -   | -   | x   | clojure, clj                                                 | Clojure                              |
@@ -116,7 +120,7 @@ Min, Std and Com columns design respectively the Minimum, Standard and Commun La
 | -   | -   | x   | delphi, dpr, dfm, pas, pascal, freepascal, lazarus, lpr, lfm | Delphi                               |
 | x   | x   | x   | diff, patch                                                  | Diff                                 |
 | -   | x   | x   | django, jinja                                                | Django                               |
-| -   | x   | x   | dns, bind, zone                                              | DNS Zone file                        |
+| -   | x   | x   | dns, bind, zone                                              | Fichier de zone DNS                  |
 | -   | x   | x   | dockerfile, docker                                           | Dockerfile                           |
 | -   | -   | x   | dos, bat, cmd                                                | DOS .bat                             |
 | -   | -   | -   | dsconfig                                                     | LDAP dsconfig                        |
@@ -137,7 +141,7 @@ Min, Std and Com columns design respectively the Minimum, Standard and Commun La
 | -   | -   | -   | gauss, gss                                                   | GAUSS                                |
 | -   | -   | -   | gcode, nc                                                    | G-code (ISO 6983)                    |
 | -   | -   | -   | gherkin, feature                                             | Gherkin                              |
-| -   | -   | -   | glsl                                                         | OpenGL Shading Language              |
+| -   | -   | -   | glsl                                                         | Langage de shaders OpenGL             |
 | -   | x   | x   | go, golang                                                   | Go                                   |
 | -   | -   | -   | golo                                                         | Golo                                 |
 | -   | -   | -   | gradle                                                       | Gradle                               |
@@ -148,7 +152,7 @@ Min, Std and Com columns design respectively the Minimum, Standard and Commun La
 | -   | -   | x   | haxe, hx                                                     | Haxe                                 |
 | -   | -   | -   | hsp                                                          | HSP                                  |
 | -   | -   | x   | htmlbars                                                     | HTMLBars                             |
-| x   | x   | x   | http, https                                                  | HTTP request and response headers    |
+| x   | x   | x   | http, https                                                  | En-têtes de requête et réponse HTTP  |
 | -   | -   | -   | hy, hylang                                                   | Hy                                   |
 | -   | -   | -   | inform7, i7                                                  | Inform 7                             |
 | -   | -   | -   | ini, toml                                                    | Ini                                  |
@@ -212,13 +216,13 @@ Min, Std and Com columns design respectively the Minimum, Standard and Commun La
 | -   | -   | -   | routeros, mikrotik                                           | Microtik RouterOS script             |
 | -   | -   | -   | rsl                                                          | RenderMan RSL                        |
 | x   | x   | x   | ruby, rb, gemspec, podspec, thor, irb                        | Ruby                                 |
-| -   | -   | x   | ruleslanguage                                                | Oracle Rules Language                |
+| -   | -   | x   | ruleslanguage                                                | Langage de règles Oracle              |
 | -   | x   | x   | rust, rs                                                     | Rust                                 |
 | -   | -   | x   | scala                                                        | Scala                                |
 | -   | -   | x   | scheme                                                       | Scheme                               |
 | -   | -   | -   | scilab, sci                                                  | Scilab                               |
 | -   | x   | x   | scss                                                         | SCSS                                 |
-| x   | x   | x   | shell, console                                               | Shell Session                        |
+| x   | x   | x   | shell, console                                               | Session shell                         |
 | -   | -   | -   | smali                                                        | Smali                                |
 | -   | -   | x   | smalltalk, st                                                | Smalltalk                            |
 | -   | x   | x   | sml, ml                                                      | SML                                  |
@@ -244,7 +248,7 @@ Min, Std and Com columns design respectively the Minimum, Standard and Commun La
 | -   | -   | x   | vbscript-html                                                | VBScript in HTML                     |
 | -   | -   | -   | verilog, v, sv, svh                                          | Verilog                              |
 | -   | -   | -   | vhdl                                                         | VHDL                                 |
-| -   | -   | x   | vim                                                          | Vim Script                           |
+| -   | -   | x   | vim                                                          | Script Vim                            |
 | -   | -   | x   | x86asm                                                       | Intel x86 Assembly                   |
 | -   | -   | -   | xl, tao                                                      | XL                                   |
 | x   | x   | x   | xml, html, xhtml, rss, atom, xjb, xsd, xsl, plist            | HTML, XML                            |
@@ -252,15 +256,15 @@ Min, Std and Com columns design respectively the Minimum, Standard and Commun La
 | -   | x   | x   | yaml, yml, YAML, yaml                                        | YAML (Yet Another Markdown Language) |
 | -   | -   | -   | zephir, zep                                                  | Zephir                               |
 
-## YASH compatibility
+## Compatibilité avec YASH
 
-the ```///yash language_code``` wiki macro is supported by HLJS for the following syntaxes if enabled in the settings. See below the corresponding HLJS language code used regarding on YASH one.
+La macro wiki ```///yash language_code``` est prise en charge par HLJS pour les syntaxes suivantes, si l’option correspondante est activée dans les réglages. Le tableau indique le code de langage HLJS correspondant à chaque langage YASH.
 
-### YASH Syntaxes supported
+### Langages YASH pris en charge
 
-Note: If not specified, HLJS will try to automatically detect the syntax used.
+Remarque : si aucun langage n’est précisé, HLJS tente de le détecter automatiquement.
 
-| YASH          | HLJS language |
+| YASH          | Code de langage HLJS |
 | ------------- | ------------- |
 | plain         | plain         |
 | applescript   | applescript   |
@@ -292,19 +296,19 @@ Note: If not specified, HLJS will try to automatically detect the syntax used.
 | xml           | xml           |
 | yaml          | yaml          |
 
-## SyntaxeHL compatibility
+## Compatibilité avec SyntaxeHL
 
-the ```///[language_code]``` wiki macro is supported by HLJS for the following syntaxes if enabled in the settings. See below the corresponding HLJS language code used regarding on SyntaxeHL one.
+La macro wiki ```///[language_code]``` est prise en charge par HLJS pour les syntaxes suivantes, si l’option correspondante est activée dans les réglages. Le tableau indique le code de langage HLJS correspondant à chaque syntaxe SyntaxeHL.
 
-As SyntaxeHL worked differently than HLJS[^1], only further edition of existing posts and pages will be treated by HLJS.
+Comme SyntaxeHL fonctionnait différemment de HLJS[^1], seuls les billets et les pages existants qui seront modifiés ensuite seront traités par HLJS.
 
-[^1]: SyntaxeHL is a PHP library and then render code in content juste before it will be saved on the server database. HLJS will only be run when the code will be displayed, in the client's browser.
+[^1] : SyntaxeHL est une bibliothèque PHP qui transforme le code du contenu juste avant son enregistrement dans la base de données du serveur. HLJS ne s’exécute qu’au moment de l’affichage du code dans le navigateur du visiteur.
 
-### SyntaxeHL Syntaxes supported
+### Langages SyntaxeHL pris en charge
 
-Note: If not specified, the **plain** HLJS language code will be used.
+Remarque : si aucun langage n’est précisé, le code HLJS **plain** sera utilisé.
 
-| SyntaxesHL    | HLJS language  |
+| SyntaxesHL    | Code de langage HLJS  |
 | ------------- | -------------- |
 | 4cs           |                |
 | abap          |                |
@@ -483,8 +487,8 @@ Note: If not specified, the **plain** HLJS language code will be used.
 | xpp           |                |
 | z80           |                |
 
-## References
+## Références
 
-* [highlight.js API](http://highlightjs.readthedocs.io/en/latest/index.html)
-* [highlight.js demo](https://highlightjs.org/static/demo/)
-* [highlight.js Github repository](https://github.com/isagalaev/highlight.js)
+* [API de highlight.js](http://highlightjs.readthedocs.io/en/latest/index.html)
+* [Démonstration de highlight.js](https://highlightjs.org/static/demo/)
+* [Dépôt GitHub de highlight.js](https://github.com/isagalaev/highlight.js)
