@@ -18,9 +18,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Code highlight',
         'highlight.js for Dotclear',
         'Franck Paul',
-        '9.2',
+        '9.3',
         [
-            'date'        => '2026-11-07T16:55:11+0100',
+            'date'        => '2026-12-19T10:45:16+0100',
             'requires'    => [['core', '2.39']],
             'permissions' => 'My',
             'priority'    => 1010,  // Must be higher than dcLegacyEditor/dcCKEditor priority (ie 1000)
