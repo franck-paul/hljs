@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\hljs;
@@ -130,7 +131,7 @@ class Manage
                 'path' => App::backend()->page()->getPF('hljs/js/'),
                 'mode' => $mode,
             ]) .
-            My::jsLoad('popup.js');
+                My::jsLoad('popup.js');
             if (!empty($_REQUEST['plugin_id']) && ($_REQUEST['plugin_id'] === 'dcCKEditor')) {
                 $head .= My::jsLoad('popup_cke.js');
             } else {
@@ -146,36 +147,37 @@ class Manage
                 ]
             );
 
-            echo
-            (new Form('hljs-form'))
+            echo (new Form('hljs-form'))
                 ->action(App::backend()->getPageURL() . '&amp;popup=1')
                 ->method('get')
                 ->fields([
                     (new Para())
-                    ->items([
-                        (new Select('syntax'))
-                            ->items($hljs_brushes)
-                            ->autofocus(true)
-                            ->label((new Label(__('Select the primary syntax of your code snippet:'), Label::INSIDE_TEXT_BEFORE))),
-                    ]),
-                    (new Para())
-                    ->separator(' ')
-                    ->items([
-                        (new Button('hljs-cancel'))
-                            ->value(__('Cancel')),
-                        (new Submit('hljs-ok'))
-                            ->value(__('Ok')),
-                        ...My::hiddenFields([
-                            'popup' => '1',
+                        ->items([
+                            (new Select('syntax'))
+                                ->items($hljs_brushes)
+                                ->autofocus(true)
+                                ->label((new Label(__('Select the primary syntax of your code snippet:'), Label::INSIDE_TEXT_BEFORE))),
                         ]),
-                    ]),
+                    (new Para())
+                        ->separator(' ')
+                        ->items([
+                            (new Button('hljs-cancel'))
+                                ->value(__('Cancel')),
+                            (new Submit('hljs-ok'))
+                                ->value(__('Ok')),
+                            ...My::hiddenFields([
+                                'popup' => '1',
+                            ]),
+                        ]),
                 ])
-            ->render();
+                ->render();
 
             App::backend()->page()->closeModule();
 
             return;
         }
+
+        // Management mode (settings)
 
         $combo_mode = [
             __('Minimum (23 languages, 53 Kb)') => 'min',
@@ -187,17 +189,16 @@ class Manage
         $combo_theme = [
             __('Default') => '',
         ];
-        $combo_theme_dark = [
-        ];
-        $combo_theme_light = [
-        ];
+        $combo_theme_dark  = [];
+        $combo_theme_light = [];
         // Populate theme list
         $themes_list       = [];
         $themes_list_dark  = [];
         $themes_list_light = [];
 
         $themes_root = My::path() . '/js/lib/css/';
-        if (is_dir($themes_root)
+        if (
+            is_dir($themes_root)
             && is_readable($themes_root)
             && ($d = @dir($themes_root)) !== false
         ) {
@@ -221,11 +222,13 @@ class Manage
             };
 
             while (($entry = $d->read()) !== false) {
-                if ($entry    !== '.'
+                if (
+                    $entry    !== '.'
                     && $entry !== '..'
                     && !str_starts_with($entry, '.')
                     && is_readable($themes_root . DIRECTORY_SEPARATOR . $entry)
-                    && str_ends_with($entry, '.css')) {
+                    && str_ends_with($entry, '.css')
+                ) {
                     // remove .css extension
                     $name          = substr($entry, 0, -4);
                     $themes_list[] = $name;
@@ -281,24 +284,25 @@ class Manage
         }
 
         $head = My::cssLoad('public.css') .
-        My::cssLoad('admin.css') .
-        My::cssLoad('/js/lib/css/' . ($theme ?: 'default') . '.css') .
-        App::backend()->page()->jsJson('hljs_config', [
-            'path'           => urldecode(App::backend()->page()->getPF(My::id() . '/js/')),
-            'mode'           => $mode,
-            'current_mode'   => $mode,
-            'list'           => [],
-            'show_line'      => $hide_gutter ? 0 : 1,
-            'badge'          => $badge ? 1 : 0,
-            'use_ww'         => $web_worker ? 1 : 0,
-            'yash'           => $yash ? 1 : 0,
-            'theme'          => $theme ?: 'default',
-            'previous_theme' => $theme ?: 'default',
-            'show_copy'      => $hide_copy ? 0 : 1,
-            'copy'           => __('copy'),
-        ]) .
-        My::jsLoad('public.js') .
-        My::jsLoad('admin.js');
+            My::cssLoad('admin.css') .
+            My::cssLoad('/js/lib/css/' . ($theme ?: 'default') . '.css') .
+            App::backend()->page()->jsJson('hljs_config', [
+                'path'           => urldecode(App::backend()->page()->getPF(My::id() . '/js/')),
+                'mode'           => $mode,
+                'current_mode'   => $mode,
+                'list'           => [],
+                'show_line'      => $hide_gutter ? 0 : 1,
+                'badge'          => $badge ? 1 : 0,
+                'use_ww'         => $web_worker ? 1 : 0,
+                'yash'           => $yash ? 1 : 0,
+                'theme'          => $theme ?: 'default',
+                'previous_theme' => $theme ?: 'default',
+                'show_copy'      => $hide_copy ? 0 : 1,
+                'copy'           => __('copy'),
+            ]) .
+            My::jsLoad('public.js') .
+            My::jsLoad('admin.js') .
+            App::backend()->page()->jsConfirmClose('hljs_options');
 
         App::backend()->page()->openModule(My::name(), $head);
 
@@ -316,8 +320,7 @@ class Manage
         $samplePHP  = Html::escapeHTML(self::samplePHP());
 
         // Form
-        echo
-        (new Form('hljs_options'))
+        echo (new Form('hljs_options'))
             ->action(App::backend()->getPageURL())
             ->method('post')
             ->fields([
@@ -328,149 +331,149 @@ class Manage
                 ]),
 
                 (new Fieldset())
-                ->legend((new Legend(__('Presentation'))))
-                ->fields([
-                    (new Para())->items([
-                        (new Select('theme'))
-                            ->items($combo_theme)
-                            ->default($theme)
-                            ->label((new Label(__('Theme:'), Label::INSIDE_TEXT_BEFORE))),
-                    ]),
-                    (new Div())
-                        ->class('two-cols')
-                        ->items([
-                            (new Div())
-                                ->class('col')
-                                ->items([
-                                    (new Para(null, 'pre'))
-                                        ->items([
-                                            (new Para(['hljs_sample'], 'code'))
-                                                ->class('language-js')
-                                                ->items([
-                                                    (new Text(null, $sampleJS)),
-                                                ]),
-                                        ]),
-                                ]),
-                            (new Div())
-                                ->class('col')
-                                ->items([
-                                    (new Para(null, 'pre'))
-                                        ->items([
-                                            (new Para(['hljs_sample'], 'code'))
-                                                ->class('language-css')
-                                                ->items([
-                                                    (new Text(null, $sampleCSS)),
-                                                ]),
-                                        ]),
-                                ]),
+                    ->legend((new Legend(__('Presentation'))))
+                    ->fields([
+                        (new Para())->items([
+                            (new Select('theme'))
+                                ->items($combo_theme)
+                                ->default($theme)
+                                ->label((new Label(__('Theme:'), Label::INSIDE_TEXT_BEFORE))),
                         ]),
-                    (new Div())
-                        ->class('two-cols')
-                        ->items([
-                            (new Div())
-                                ->class('col')
-                                ->items([
-                                    (new Para(null, 'pre'))
-                                        ->items([
-                                            (new Para(['hljs_sample'], 'code'))
-                                                ->class('language-html')
-                                                ->items([
-                                                    (new Text(null, $sampleHTML)),
-                                                ]),
-                                        ]),
-                                ]),
-                            (new Div())
-                                ->class('col')
-                                ->items([
-                                    (new Para(null, 'pre'))
-                                        ->items([
-                                            (new Para(['hljs_sample'], 'code'))
-                                                ->class('language-php')
-                                                ->items([
-                                                    (new Text(null, $samplePHP)),
-                                                ]),
-                                        ]),
-                                ]),
+                        (new Div())
+                            ->class('two-cols')
+                            ->items([
+                                (new Div())
+                                    ->class('col')
+                                    ->items([
+                                        (new Para(null, 'pre'))
+                                            ->items([
+                                                (new Para(['hljs_sample'], 'code'))
+                                                    ->class('language-js')
+                                                    ->items([
+                                                        (new Text(null, $sampleJS)),
+                                                    ]),
+                                            ]),
+                                    ]),
+                                (new Div())
+                                    ->class('col')
+                                    ->items([
+                                        (new Para(null, 'pre'))
+                                            ->items([
+                                                (new Para(['hljs_sample'], 'code'))
+                                                    ->class('language-css')
+                                                    ->items([
+                                                        (new Text(null, $sampleCSS)),
+                                                    ]),
+                                            ]),
+                                    ]),
+                            ]),
+                        (new Div())
+                            ->class('two-cols')
+                            ->items([
+                                (new Div())
+                                    ->class('col')
+                                    ->items([
+                                        (new Para(null, 'pre'))
+                                            ->items([
+                                                (new Para(['hljs_sample'], 'code'))
+                                                    ->class('language-html')
+                                                    ->items([
+                                                        (new Text(null, $sampleHTML)),
+                                                    ]),
+                                            ]),
+                                    ]),
+                                (new Div())
+                                    ->class('col')
+                                    ->items([
+                                        (new Para(null, 'pre'))
+                                            ->items([
+                                                (new Para(['hljs_sample'], 'code'))
+                                                    ->class('language-php')
+                                                    ->items([
+                                                        (new Text(null, $samplePHP)),
+                                                    ]),
+                                            ]),
+                                    ]),
+                            ]),
+                        (new Para())->items([
+                            (new Select('mode'))
+                                ->items($combo_mode)
+                                ->default($mode)
+                                ->label((new Label(__('Set of languages:'), Label::INSIDE_TEXT_BEFORE))),
                         ]),
-                    (new Para())->items([
-                        (new Select('mode'))
-                            ->items($combo_mode)
-                            ->default($mode)
-                            ->label((new Label(__('Set of languages:'), Label::INSIDE_TEXT_BEFORE))),
+                        (new Para())->class('info')->items([
+                            (new Text(null, __('List of languages:'))),
+                            (new Single('br')),
+                            (new Span())->id('syntaxes'),
+                        ]),
                     ]),
-                    (new Para())->class('info')->items([
-                        (new Text(null, __('List of languages:'))),
-                        (new Single('br')),
-                        (new Span())->id('syntaxes'),
-                    ]),
-                ]),
 
                 (new Fieldset())
-                ->legend((new Legend(__('Options'))))
-                ->fields([
-                    (new Para())->items([
-                        (new Checkbox('badge', $badge))
-                            ->value(1)
-                            ->label((new Label(__('Show syntax badge'), Label::INSIDE_TEXT_AFTER))),
+                    ->legend((new Legend(__('Options'))))
+                    ->fields([
+                        (new Para())->items([
+                            (new Checkbox('badge', $badge))
+                                ->value(1)
+                                ->label((new Label(__('Show syntax badge'), Label::INSIDE_TEXT_AFTER))),
+                        ]),
+                        (new Para())->items([
+                            (new Checkbox('hide_gutter', $hide_gutter))
+                                ->value(1)
+                                ->label((new Label(__('Hide gutter with line numbers'), Label::INSIDE_TEXT_AFTER))),
+                        ]),
+                        (new Para())->items([
+                            (new Checkbox('hide_copy', $hide_copy))
+                                ->value(1)
+                                ->label((new Label(__('Hide copy button'), Label::INSIDE_TEXT_AFTER))),
+                        ]),
+                        (new Para())->items([
+                            (new Checkbox('web_worker', $web_worker))
+                                ->value(1)
+                                ->label((new Label(__('Use parallel processing (web workers)'), Label::INSIDE_TEXT_AFTER))),
+                        ]),
+                        (new Para())->class('info')->items([
+                            (new Text(null, __('The use of parallel processing (web workers), if supported by the browser, enables faster processing of code extracts, but can consume much more memory.'))),
+                        ]),
+                        (new Para())->items([
+                            (new Input('custom_css'))
+                                ->size(40)
+                                ->maxlength(256)
+                                ->value(Html::escapeHTML($custom_css))
+                                ->label((new Label(__('Use custom CSS:'), Label::INSIDE_TEXT_BEFORE))),
+                        ]),
+                        (new Para())->class('info')->items([
+                            (new Text(null, __('You can use a custom CSS by providing its location.') . '<br>' . __('A location beginning with a / is treated as absolute, else it is treated as relative to the blog\'s current theme URL'))),
+                        ]),
                     ]),
-                    (new Para())->items([
-                        (new Checkbox('hide_gutter', $hide_gutter))
-                            ->value(1)
-                            ->label((new Label(__('Hide gutter with line numbers'), Label::INSIDE_TEXT_AFTER))),
-                    ]),
-                    (new Para())->items([
-                        (new Checkbox('hide_copy', $hide_copy))
-                            ->value(1)
-                            ->label((new Label(__('Hide copy button'), Label::INSIDE_TEXT_AFTER))),
-                    ]),
-                    (new Para())->items([
-                        (new Checkbox('web_worker', $web_worker))
-                            ->value(1)
-                            ->label((new Label(__('Use parallel processing (web workers)'), Label::INSIDE_TEXT_AFTER))),
-                    ]),
-                    (new Para())->class('info')->items([
-                        (new Text(null, __('The use of parallel processing (web workers), if supported by the browser, enables faster processing of code extracts, but can consume much more memory.'))),
-                    ]),
-                    (new Para())->items([
-                        (new Input('custom_css'))
-                            ->size(40)
-                            ->maxlength(256)
-                            ->value(Html::escapeHTML($custom_css))
-                            ->label((new Label(__('Use custom CSS:'), Label::INSIDE_TEXT_BEFORE))),
-                    ]),
-                    (new Para())->class('info')->items([
-                        (new Text(null, __('You can use a custom CSS by providing its location.') . '<br>' . __('A location beginning with a / is treated as absolute, else it is treated as relative to the blog\'s current theme URL'))),
-                    ]),
-                ]),
 
                 (new Fieldset())
-                ->legend((new Legend(__('Compatibiliy'))))
-                ->fields([
-                    (new Para())->items([
-                        (new Checkbox('yash', $yash))
-                            ->value(1)
-                            ->label((new Label(__('Yash compatibility mode'), Label::INSIDE_TEXT_AFTER))),
+                    ->legend((new Legend(__('Compatibiliy'))))
+                    ->fields([
+                        (new Para())->items([
+                            (new Checkbox('yash', $yash))
+                                ->value(1)
+                                ->label((new Label(__('Yash compatibility mode'), Label::INSIDE_TEXT_AFTER))),
+                        ]),
+                        (new Para())->class('info')->items([
+                            (new Text(null, __('Will be applied on future edition of posts containing YASH macros (///yash …///).') . '<br>' . __('Some of YASH languages are not supported by Code highlight (see documentation).'))),
+                        ]),
+                        (new Para())->items([
+                            (new Checkbox('syntaxehl', $syntaxehl))
+                                ->value(1)
+                                ->label((new Label(__('SyntaxeHL compatibility mode'), Label::INSIDE_TEXT_AFTER))),
+                        ]),
+                        (new Para())->class('info')->items([
+                            (new Text(null, __('Will be applied on future edition of posts containing SyntaxeHL macros (///[language]…///).') . '<br>' . __('All SyntaxeHL languages are not supported by Code highlight (see documentation).'))),
+                        ]),
+                        (new Para())->items([
+                            (new Checkbox('code', $code))
+                                ->value(1)
+                                ->label((new Label(__('Generic code compatibility mode'), Label::INSIDE_TEXT_AFTER))),
+                        ]),
+                        (new Para())->class('info')->items([
+                            (new Text(null, __('Will be applied on future edition of posts containing generic code macros (///code [language]…///).'))),
+                        ]),
                     ]),
-                    (new Para())->class('info')->items([
-                        (new Text(null, __('Will be applied on future edition of posts containing YASH macros (///yash …///).') . '<br>' . __('Some of YASH languages are not supported by Code highlight (see documentation).'))),
-                    ]),
-                    (new Para())->items([
-                        (new Checkbox('syntaxehl', $syntaxehl))
-                            ->value(1)
-                            ->label((new Label(__('SyntaxeHL compatibility mode'), Label::INSIDE_TEXT_AFTER))),
-                    ]),
-                    (new Para())->class('info')->items([
-                        (new Text(null, __('Will be applied on future edition of posts containing SyntaxeHL macros (///[language]…///).') . '<br>' . __('All SyntaxeHL languages are not supported by Code highlight (see documentation).'))),
-                    ]),
-                    (new Para())->items([
-                        (new Checkbox('code', $code))
-                            ->value(1)
-                            ->label((new Label(__('Generic code compatibility mode'), Label::INSIDE_TEXT_AFTER))),
-                    ]),
-                    (new Para())->class('info')->items([
-                        (new Text(null, __('Will be applied on future edition of posts containing generic code macros (///code [language]…///).'))),
-                    ]),
-                ]),
 
                 (new Para())->items([
                     (new Submit(['saveconfig'], __('Save configuration')))
@@ -478,7 +481,7 @@ class Manage
                     ...My::hiddenFields(),
                 ]),
             ])
-        ->render();
+            ->render();
 
         App::backend()->page()->closeModule();
     }
