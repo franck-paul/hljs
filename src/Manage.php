@@ -80,7 +80,7 @@ class Manage
                 $settings->put('syntaxehl', $_Bool('syntaxehl'), App::blogWorkspace()::NS_BOOL);
                 $settings->put('code', $_Bool('code'), App::blogWorkspace()::NS_BOOL);
                 $settings->put('badge', $_Bool('badge'), App::blogWorkspace()::NS_BOOL);
-                $settings->put('hide_copy', $_Bool('copy'), App::blogWorkspace()::NS_BOOL);
+                $settings->put('hide_copy', $_Bool('hide_copy'), App::blogWorkspace()::NS_BOOL);
 
                 App::blog()->triggerBlog();
 
